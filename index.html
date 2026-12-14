@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Les déchets en France</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Les déchets en France métropolitaine</h1>
+        <p>Évolution des tonnages collectés en déchèterie de 2009 à 2021</p>
+    </header>
+
+    <main>
+
+        <div class="controls">
+
+            <!-- Selection du type de dechet -->
+            <div class="control">
+                <label for="type-dechet">Type de déchets</label>
+                <select id="type-dechet"></select>
+            </div>
+
+            <!-- Selection de l'annee -->
+            <div class="control time-control">
+
+                <label for="slider">
+                    Année : <strong id="annee-label">2009</strong>
+                </label>
+
+                <input id="slider" type="range"
+                       value="0" min="0" max="6" step="1">
+
+                <div class="annees">
+                    <span>2009</span>
+                    <span>2011</span>
+                    <span>2013</span>
+                    <span>2015</span>
+                    <span>2017</span>
+                    <span>2019</span>
+                    <span>2021</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Carte -->
+        <section class="map-container">
+
+            <h2 id="map-title">Tous les déchets - 2009</h2>
+
+            <p class="description">
+                Survolez un département pour connaître son tonnage.
+            </p>
+
+            <p id="status">Chargement des données...</p>
+
+            <div id="map"></div>
+
+            <!-- Legende -->
+            <div id="legend">
+
+                <h3>Tonnage collecté (en tonnes)</h3>
+
+                <div id="legend-scale"></div>
+
+                <p class="description">
+                    Plus le bleu est foncé, plus le tonnage est élevé.
+                </p>
+
+                <div class="missing-data">
+                    <span class="missing-color"></span>
+                    Données indisponibles
+                </div>
+
+            </div>
+
+            <p class="note">
+                L'échelle de couleurs est recalculée selon l'année
+                et le type de déchets sélectionnés.
+                Une même couleur peut donc correspondre à des
+                tonnages différents selon la sélection.
+            </p>
+
+            <p id="total-note" class="note"></p>
+
+        </section>
+
+    </main>
+
+    <!-- Tooltip -->
+    <div id="tooltip"></div>
+
+    <footer>
+        Source :
+        <a href="https://www.data.gouv.fr/fr/datasets/sinoe-r-tonnage-decheteries-par-type-de-dechet-et-departement/"
+           target="_blank" rel="noopener noreferrer">
+            ADEME - SINOE
+        </a>
+        | France métropolitaine | 2009-2021
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
